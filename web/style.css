@@ -1,0 +1,80 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+:root {
+  color-scheme: light dark;
+  --page: #f6f7f9;
+  --card: #fff;
+  --text: #16181d;
+  --quiet: #586070;
+  --line: #d5d9e0;
+  --accent: #1d4ed8;
+  --on-accent: #fff;
+  --bad: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121418;
+    --card: #1b1e24;
+    --text: #eceef2;
+    --quiet: #a3abb9;
+    --line: #363b45;
+    --accent: #8ab0ff;
+    --on-accent: #0c1630;
+    --bad: #ff9a8f;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1.5rem 1rem 2rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0 0 .25rem; font-size: 1.15rem; }
+header p { margin: .25rem 0 1.5rem; color: var(--quiet); }
+footer { margin-top: 2rem; color: var(--quiet); font-size: .875rem; }
+a { color: var(--accent); }
+
+.sides { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+section, .cards li { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
+section p { margin: 0 0 .75rem; }
+section .quiet { margin: 0; }
+.quiet { color: var(--quiet); font-size: .9rem; }
+
+.code { display: block; margin: .5rem 0; font: 700 2.5rem/1.2 ui-monospace, monospace; letter-spacing: .06em; }
+.qr { display: block; margin: 0 0 1rem; border-radius: .5rem; background: #fff; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+form { display: grid; gap: .5rem; margin-top: .5rem; }
+form button { margin-top: .5rem; }
+input, textarea, button { font: inherit; color: inherit; }
+.code-input, textarea { width: 100%; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--page); }
+.code-input { font-family: ui-monospace, monospace; font-size: 1.25rem; text-transform: uppercase; }
+textarea { resize: vertical; }
+
+.drop { display: block; padding: 1.5rem 1rem; border: 2px dashed var(--line); border-radius: .5rem; text-align: center; cursor: pointer; overflow-wrap: anywhere; }
+.drop:hover, .drop.over { border-color: var(--accent); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:focus-within, button:focus-visible, .code-input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--card); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.problem { color: var(--bad); }
+.cards { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .75rem; }
+.cards:empty { margin: 0; }
+.cards li p { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.cards .row { margin: 0; }
+#offers li { border-color: var(--accent); }
+#transfers-title { margin: 1.5rem 0 .5rem; }
+progress { width: 100%; accent-color: var(--accent); }
+pre { margin: .5rem 0; max-height: 20rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }

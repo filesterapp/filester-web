@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filester Web</title>
+  <meta name="description" content="Send files straight from one browser to another.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Filester Web</h1>
+    <p>Files go straight from one browser to the other. The server only introduces them.</p>
+  </header>
+
+  <main>
+    <p id="problem" class="problem" role="alert" hidden></p>
+
+    <ul id="offers" class="cards" aria-live="polite" aria-label="Requests"></ul>
+
+    <div class="sides">
+      <section aria-labelledby="receive-title">
+        <h2 id="receive-title">Receive</h2>
+        <p>The sender opens this page too and enters your code, or scans it.</p>
+        <output id="code" class="code" aria-label="Your code">·······</output>
+        <img id="qr" class="qr" width="192" height="192" alt="" hidden>
+        <p class="row">
+          <button type="button" id="copy">Copy link</button>
+          <button type="button" id="renew">New code</button>
+        </p>
+        <p id="state" class="quiet" role="status">Connecting…</p>
+      </section>
+
+      <section aria-labelledby="send-title">
+        <h2 id="send-title">Send</h2>
+        <form id="send" novalidate>
+          <label for="to">Code of the receiving page</label>
+          <input id="to" name="to" class="code-input" placeholder="AB-1234" maxlength="9"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <label for="files" class="drop" id="drop">
+            <span id="picked">Choose files, or drop them here</span>
+            <input id="files" type="file" multiple>
+          </label>
+          <label for="text">or a text or link</label>
+          <textarea id="text" rows="3"></textarea>
+          <button type="submit" class="primary">Send</button>
+          <p id="send-problem" class="problem" role="alert" hidden></p>
+        </form>
+      </section>
+    </div>
+
+    <h2 id="transfers-title" hidden>Transfers</h2>
+    <ul id="transfers" class="cards" aria-labelledby="transfers-title"></ul>
+  </main>
+
+  <footer>
+    <a href="/source">Source code</a> · <a href="/license">GNU AGPL version 3</a> · no warranty
+  </footer>
+
+  <noscript><p class="problem">This page needs JavaScript.</p></noscript>
+</body>
+</html>
